@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <title>💗 Our Love Story</title>
+    <title>💗 Our Love Story · 5th tab</title>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
     <style>
         * {
@@ -29,12 +29,13 @@
         }
 
         /* ============================================================
-           MOBILE-FRIENDLY BACKGROUND
+           BACKGROUND OVERLAYS
            ============================================================ */
         body.tab1-bg { background: #0f0a12; }
         body.tab2-bg { background: #0c0a18; }
         body.tab3-bg { background: #14080f; }
         body.tab4-bg { background: #120a1a; }
+        body.tab5-bg { background: #0a0e18; }
 
         .bg-overlay {
             position: fixed;
@@ -80,12 +81,23 @@
                 #120a1a;
         }
 
+        .bg-overlay-5 {
+            opacity: 0;
+            background:
+                radial-gradient(ellipse at 20% 40%, rgba(100, 200, 255, 0.10) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 60%, rgba(120, 180, 255, 0.08) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 100%, rgba(80, 140, 220, 0.06) 0%, transparent 50%),
+                #0a0e18;
+        }
+
         body.tab2-bg .bg-overlay-1 { opacity: 0; }
         body.tab2-bg .bg-overlay-2 { opacity: 1; }
         body.tab3-bg .bg-overlay-1 { opacity: 0; }
         body.tab3-bg .bg-overlay-3 { opacity: 1; }
         body.tab4-bg .bg-overlay-1 { opacity: 0; }
         body.tab4-bg .bg-overlay-4 { opacity: 1; }
+        body.tab5-bg .bg-overlay-1 { opacity: 0; }
+        body.tab5-bg .bg-overlay-5 { opacity: 1; }
 
         /* ============================================================
            ORBS & SPARKLES
@@ -105,12 +117,14 @@
         body.tab2-bg .orb-1 { background: rgba(100, 140, 220, 0.08); }
         body.tab3-bg .orb-1 { background: rgba(255, 150, 100, 0.08); }
         body.tab4-bg .orb-1 { background: rgba(190, 130, 255, 0.09); }
+        body.tab5-bg .orb-1 { background: rgba(100, 200, 255, 0.09); }
 
         .orb-2 { width: 350px; height: 350px; bottom: -100px; right: -100px; animation-duration: 22s; animation-delay: -4s; }
         body.tab1-bg .orb-2 { background: rgba(200, 80, 160, 0.06); }
         body.tab2-bg .orb-2 { background: rgba(160, 100, 180, 0.06); }
         body.tab3-bg .orb-2 { background: rgba(255, 100, 150, 0.06); }
         body.tab4-bg .orb-2 { background: rgba(200, 120, 255, 0.07); }
+        body.tab5-bg .orb-2 { background: rgba(120, 200, 255, 0.07); }
 
         @keyframes orbFloat {
             0% { transform: translate(0, 0) scale(1); }
@@ -126,12 +140,14 @@
         body.tab2-bg .sparkle { background: rgba(180, 200, 255, 0.15); }
         body.tab3-bg .sparkle { background: rgba(255, 200, 180, 0.15); }
         body.tab4-bg .sparkle { background: rgba(220, 200, 255, 0.16); }
+        body.tab5-bg .sparkle { background: rgba(180, 220, 255, 0.16); }
 
         .sparkle:nth-child(odd) { width: 4px; height: 4px; }
         body.tab1-bg .sparkle:nth-child(odd) { background: rgba(255, 180, 210, 0.10); }
         body.tab2-bg .sparkle:nth-child(odd) { background: rgba(160, 190, 255, 0.10); }
         body.tab3-bg .sparkle:nth-child(odd) { background: rgba(255, 180, 150, 0.10); }
         body.tab4-bg .sparkle:nth-child(odd) { background: rgba(210, 170, 255, 0.12); }
+        body.tab5-bg .sparkle:nth-child(odd) { background: rgba(170, 220, 255, 0.12); }
 
         @keyframes sparkleFloat {
             0% { transform: translateY(100vh) scale(0); opacity: 0; }
@@ -168,15 +184,17 @@
             border-radius: 50px;
             padding: 4px;
             border: 1px solid rgba(255, 255, 255, 0.04);
+            flex-wrap: wrap;
         }
 
         .tab-btn {
-            flex: 1;
-            padding: 10px 4px;
+            flex: 1 1 0;
+            min-width: 50px;
+            padding: 10px 2px;
             border: none;
             border-radius: 40px;
             font-weight: 600;
-            font-size: 0.65rem;
+            font-size: 0.6rem;
             background: transparent;
             color: rgba(255, 255, 255, 0.3);
             cursor: pointer;
@@ -219,10 +237,15 @@
             box-shadow: 0 4px 20px rgba(160, 80, 240, 0.25);
         }
 
+        .tab-btn.active-tab5::before {
+            background: linear-gradient(135deg, #60c8ff, #5e8aff);
+            box-shadow: 0 4px 20px rgba(80, 160, 255, 0.25);
+        }
+
         .tab-btn:hover { color: rgba(255, 255, 255, 0.5); }
         .tab-btn.active { color: #fff; transform: scale(1.01); }
-        .tab-btn .label { position: relative; z-index: 1; font-size: 0.6rem; white-space: nowrap; }
-        .tab-btn .emoji { margin-right: 2px; font-size: 0.7rem; }
+        .tab-btn .label { position: relative; z-index: 1; font-size: 0.55rem; white-space: nowrap; }
+        .tab-btn .emoji { margin-right: 1px; font-size: 0.65rem; }
 
         /* ============================================================
            TAB CONTENT
@@ -245,12 +268,14 @@
         body.tab2-bg .badge { color: rgba(160, 190, 255, 0.3); }
         body.tab3-bg .badge { color: rgba(255, 200, 150, 0.3); }
         body.tab4-bg .badge { color: rgba(210, 170, 255, 0.35); }
+        body.tab5-bg .badge { color: rgba(180, 220, 255, 0.35); }
 
         .title { font-family: 'Dancing Script', cursive; font-size: 2.2rem; line-height: 1.15; margin-bottom: 2px; transition: all 0.6s ease; }
         .tab1 .title-gradient { background: linear-gradient(135deg, #ff8aae, #ff3d7f, #ff8aae); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s ease-in-out infinite; }
         .tab2 .title-gradient { background: linear-gradient(135deg, #8aacd8, #c58bb0, #8aacd8); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s ease-in-out infinite; }
         .tab3 .title-gradient { background: linear-gradient(135deg, #ffb347, #ff6b9d, #ffb347); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s ease-in-out infinite; }
         .tab4 .title-gradient { background: linear-gradient(135deg, #c084fc, #f472b6, #c084fc); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s ease-in-out infinite; }
+        .tab5 .title-gradient { background: linear-gradient(135deg, #60c8ff, #5e8aff, #60c8ff); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s ease-in-out infinite; }
         
         @keyframes shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
         
@@ -258,6 +283,7 @@
         body.tab2-bg .sub { color: rgba(200, 220, 255, 0.2); }
         body.tab3-bg .sub { color: rgba(255, 220, 190, 0.2); }
         body.tab4-bg .sub { color: rgba(220, 200, 255, 0.22); }
+        body.tab5-bg .sub { color: rgba(190, 225, 255, 0.22); }
 
         /* ============================================================
            ENVELOPE (TABS 1 & 2)
@@ -308,7 +334,7 @@
         .tab2 .envelope-ring { background: radial-gradient(circle at center, rgba(100, 140, 220, 0.12), transparent 70%); }
 
         /* ============================================================
-           TAB 3 — CELEBRATION (EXACT RESTORED)
+           TAB 3 — CELEBRATION
            ============================================================ */
         .celebration-header { margin-bottom: 14px; }
         .double-badge {
@@ -368,15 +394,17 @@
         body.tab2-bg .love-meter { color: rgba(180, 200, 255, 0.08); }
         body.tab3-bg .love-meter { color: rgba(255, 200, 150, 0.08); }
         body.tab4-bg .love-meter { color: rgba(210, 180, 255, 0.09); }
+        body.tab5-bg .love-meter { color: rgba(180, 220, 255, 0.09); }
 
         .love-meter .heart-dot { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.05); transition: all 0.6s ease; }
         .love-meter .heart-dot.lit { background: #ff6b9d; box-shadow: 0 0 12px rgba(255, 80, 140, 0.25); }
         body.tab2-bg .love-meter .heart-dot.lit { background: #8aacd8; box-shadow: 0 0 12px rgba(100, 140, 220, 0.25); }
         body.tab3-bg .love-meter .heart-dot.lit { background: #ffb347; box-shadow: 0 0 12px rgba(255, 150, 80, 0.25); }
         body.tab4-bg .love-meter .heart-dot.lit { background: #c084fc; box-shadow: 0 0 12px rgba(180, 120, 255, 0.28); }
+        body.tab5-bg .love-meter .heart-dot.lit { background: #60c8ff; box-shadow: 0 0 12px rgba(80, 180, 255, 0.28); }
 
         /* ============================================================
-           TAB 4 — TIMELINE (RESTORED)
+           TAB 4 — TIMELINE
            ============================================================ */
         .tab4 .interactive-row { margin-top: 6px; display: flex; flex-direction: column; align-items: center; width: 100%; }
         
@@ -422,6 +450,272 @@
         }
 
         /* ============================================================
+           TAB 5 — PHOTO GALLERY + MUSIC + LETTER
+           ============================================================ */
+        .tab5 .interactive-row { flex-direction: column; align-items: center; gap: 10px; }
+
+        .gallery-stage {
+            width: 100%; max-width: 320px; display: flex; flex-direction: column;
+            align-items: center; gap: 12px;
+        }
+
+        .photo-frame {
+            position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 340px;
+            border-radius: 24px; overflow: hidden;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(100, 200, 255, 0.15);
+            box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.4s ease;
+            touch-action: pan-y;
+        }
+        .photo-frame:active { transform: scale(0.985); }
+
+        .photo-slide {
+            position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s ease;
+            display: flex; align-items: flex-end; justify-content: center;
+            background-size: cover; background-position: center;
+        }
+        .photo-slide.active { opacity: 1; }
+
+        /* Real picture backgrounds — replace with your own image URLs */
+        .photo-slide:nth-child(1) {
+            background-image: url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .photo-slide:nth-child(2) {
+            background-image: url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .photo-slide:nth-child(3) {
+            background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .photo-slide:nth-child(4) {
+            background-image: url('https://images.unsplash.com/photo-1533105079780-92b9be482077?w=600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .photo-slide:nth-child(5) {
+            background-image: url('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .photo-slide .slide-content {
+            text-align: center; padding: 20px 16px 22px; display: flex; flex-direction: column;
+            align-items: center; justify-content: flex-end; gap: 4px; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.15) 45%, transparent 70%);
+        }
+        .photo-slide .slide-emoji {
+            font-size: 3.2rem; filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.4));
+            animation: floatEmoji 4s ease-in-out infinite; margin-bottom: 4px;
+        }
+        @keyframes floatEmoji {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .photo-slide .slide-caption {
+            font-family: 'Dancing Script', cursive; font-size: 1.5rem; color: #fff;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6); line-height: 1.2;
+        }
+        .photo-slide .slide-sub {
+            font-size: 0.55rem; color: rgba(255, 255, 255, 0.7); letter-spacing: 1.2px;
+            text-transform: uppercase; font-weight: 600; margin-bottom: 6px;
+        }
+
+        .photo-nav {
+            display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%;
+        }
+        .photo-nav-btn {
+            width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(100, 200, 255, 0.2);
+            background: rgba(100, 200, 255, 0.08); color: rgba(180, 220, 255, 0.7);
+            font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s cubic-bezier(0.34, 1.2, 0.64, 1); touch-action: manipulation;
+        }
+        .photo-nav-btn:hover { background: rgba(100, 200, 255, 0.15); border-color: rgba(100, 200, 255, 0.4); }
+        .photo-nav-btn:active { transform: scale(0.9); }
+
+        .photo-dots { display: flex; gap: 7px; align-items: center; }
+        .photo-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15); cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.2, 0.64, 1); touch-action: manipulation;
+        }
+        .photo-dot.active {
+            background: #60c8ff; box-shadow: 0 0 12px rgba(96, 200, 255, 0.6);
+            transform: scale(1.3);
+        }
+        .photo-dot:hover { background: rgba(255, 255, 255, 0.35); }
+
+        /* — music player — */
+        .music-player {
+            width: 100%; max-width: 320px; margin-top: 4px;
+            background: linear-gradient(165deg, rgba(20, 30, 50, 0.85), rgba(10, 18, 35, 0.95));
+            border: 1px solid rgba(100, 200, 255, 0.15); border-radius: 20px;
+            padding: 14px 16px 12px; display: flex; align-items: center; gap: 12px;
+            box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .music-cover {
+            width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+            background: linear-gradient(135deg, #60c8ff, #5e8aff);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; box-shadow: 0 4px 16px rgba(80, 160, 255, 0.3);
+            animation: coverPulse 3s ease-in-out infinite;
+        }
+        @keyframes coverPulse {
+            0%, 100% { box-shadow: 0 4px 16px rgba(80, 160, 255, 0.3); }
+            50% { box-shadow: 0 4px 24px rgba(80, 160, 255, 0.55); }
+        }
+        .music-cover.playing {
+            animation: coverPulse 1.2s ease-in-out infinite;
+        }
+
+        .music-info { flex: 1; text-align: left; min-width: 0; }
+        .music-title {
+            font-size: 0.7rem; font-weight: 700; color: rgba(220, 240, 255, 0.85);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 1px;
+        }
+        .music-artist {
+            font-size: 0.55rem; color: rgba(180, 220, 255, 0.4);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+
+        .music-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .music-btn {
+            width: 36px; height: 36px; border-radius: 50%; border: none;
+            background: linear-gradient(135deg, #60c8ff, #5e8aff);
+            color: #fff; font-size: 0.9rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
+            box-shadow: 0 4px 14px rgba(80, 160, 255, 0.25);
+            touch-action: manipulation;
+        }
+        .music-btn:active { transform: scale(0.9); }
+        .music-btn.playing {
+            background: linear-gradient(135deg, #ff6b9d, #ff3d7f);
+            box-shadow: 0 4px 14px rgba(255, 60, 120, 0.3);
+        }
+
+        .music-progress-wrap {
+            width: 100%; max-width: 320px; margin-top: 8px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .music-progress-bar {
+            flex: 1; height: 4px; border-radius: 4px;
+            background: rgba(255, 255, 255, 0.08); overflow: hidden; cursor: pointer; position: relative;
+        }
+        .music-progress-fill {
+            height: 100%; border-radius: 4px; width: 0%;
+            background: linear-gradient(90deg, #60c8ff, #5e8aff);
+            transition: width 0.3s linear; box-shadow: 0 0 10px rgba(96, 200, 255, 0.4);
+        }
+        .music-time {
+            font-size: 0.45rem; color: rgba(180, 220, 255, 0.35);
+            font-weight: 600; letter-spacing: 0.5px; font-variant-numeric: tabular-nums;
+            min-width: 30px; text-align: center;
+        }
+
+        /* — letter section — */
+        .letter-section {
+            width: 100%; max-width: 320px; margin-top: 16px;
+            position: relative;
+        }
+
+        .letter-toggle {
+            width: 100%; padding: 14px 18px; border: 1px solid rgba(255, 200, 150, 0.2);
+            border-radius: 20px; cursor: pointer; font-family: 'Poppins', sans-serif;
+            font-weight: 600; font-size: 0.75rem; letter-spacing: 0.5px;
+            background: linear-gradient(135deg, rgba(255, 180, 100, 0.12), rgba(255, 100, 150, 0.08));
+            color: rgba(255, 220, 180, 0.85);
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: all 0.4s cubic-bezier(0.34, 1.2, 0.64, 1); touch-action: manipulation;
+        }
+        .letter-toggle:hover { border-color: rgba(255, 200, 150, 0.4); background: linear-gradient(135deg, rgba(255, 180, 100, 0.18), rgba(255, 100, 150, 0.12)); }
+        .letter-toggle:active { transform: scale(0.98); }
+        .letter-toggle.open { border-color: rgba(255, 200, 150, 0.35); }
+
+        .letter-toggle .arrow { transition: transform 0.4s ease; display: inline-block; }
+        .letter-toggle.open .arrow { transform: rotate(180deg); }
+
+        .letter-envelope {
+            max-height: 0; overflow: hidden; opacity: 0;
+            transition: max-height 1.2s cubic-bezier(0.34, 1.2, 0.64, 1), opacity 0.8s ease, margin-top 0.6s ease;
+            margin-top: 0;
+        }
+        .letter-envelope.open {
+            max-height: 1200px; opacity: 1; margin-top: 12px;
+        }
+
+        .letter-paper {
+            background: linear-gradient(170deg, rgba(255, 240, 230, 0.06), rgba(255, 220, 210, 0.02));
+            border: 1px solid rgba(255, 200, 150, 0.15);
+            border-radius: 20px; padding: 24px 20px 20px; position: relative; overflow: hidden;
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.4);
+        }
+        .letter-paper::before {
+            content: ''; position: absolute; top: 0; left: 20px; right: 20px; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 200, 150, 0.3), transparent);
+        }
+
+        .letter-paper .letter-heading {
+            font-family: 'Dancing Script', cursive; font-size: 1.8rem; line-height: 1.2;
+            background: linear-gradient(135deg, #ffb347, #ff6b9d);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            margin-bottom: 2px; text-align: center;
+        }
+        .letter-paper .letter-sub {
+            font-size: 0.45rem; color: rgba(255, 220, 180, 0.3); letter-spacing: 2px;
+            text-transform: uppercase; text-align: center; margin-bottom: 16px;
+        }
+        .letter-paper .letter-content {
+            font-size: 0.8rem; color: rgba(255, 240, 230, 0.75); line-height: 1.95;
+            text-align: left; position: relative; font-weight: 300;
+        }
+        .letter-paper .letter-content p { margin-bottom: 0.7rem; }
+        .letter-paper .letter-content .emph {
+            color: rgba(255, 200, 150, 0.9); font-weight: 600; font-style: italic;
+        }
+        .letter-paper .letter-signature {
+            font-family: 'Dancing Script', cursive; font-size: 1.3rem;
+            color: rgba(255, 200, 150, 0.5); text-align: right; margin-top: 12px;
+        }
+
+        .engagement-ring {
+            text-align: center; font-size: 2.2rem; margin: 8px 0 4px;
+            filter: drop-shadow(0 0 16px rgba(255, 200, 100, 0.4));
+            animation: ringGlow 3s ease-in-out infinite;
+        }
+        @keyframes ringGlow {
+            0%, 100% { filter: drop-shadow(0 0 16px rgba(255, 200, 100, 0.4)); }
+            50% { filter: drop-shadow(0 0 28px rgba(255, 220, 140, 0.7)); }
+        }
+
+        .gallery-hint {
+            font-size: 0.5rem; color: rgba(180, 220, 255, 0.25); letter-spacing: 0.5px;
+            font-weight: 600; text-transform: uppercase; text-align: center;
+            animation: pulseHint 2.5s ease-in-out infinite; margin-top: 2px;
+        }
+
+        .swipe-indicator {
+            position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 4px; z-index: 5; pointer-events: none;
+        }
+        .swipe-indicator span {
+            width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, 0.3);
+            animation: swipePulse 2s ease-in-out infinite;
+        }
+        .swipe-indicator span:nth-child(2) { animation-delay: 0.3s; }
+        .swipe-indicator span:nth-child(3) { animation-delay: 0.6s; }
+        @keyframes swipePulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.3); }
+        }
+
+        /* ============================================================
            MODAL
            ============================================================ */
         .modal {
@@ -448,6 +742,7 @@
         .letter-body.tab2-body { border-left-color: #8aacd8; }
         .letter-body.tab3-body { border-left-color: #ffb347; }
         .letter-body.tab4-body { border-left-color: #c084fc; }
+        .letter-body.tab5-body { border-left-color: #60c8ff; }
         .letter-body p { margin-bottom: 0.4rem; }
         .letter-body .signature { font-family: 'Dancing Script', cursive; font-size: 1.2rem; color: rgba(255, 255, 255, 0.25); text-align: right; margin-top: 4px; }
         .btn-group { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
@@ -458,6 +753,7 @@
         .btn-bluepink { background: linear-gradient(135deg, #8aacd8, #b57aa8); box-shadow: 0 6px 24px rgba(100, 120, 200, 0.15); }
         .btn-orange { background: linear-gradient(135deg, #ffb347, #ff6b9d); box-shadow: 0 6px 24px rgba(255, 140, 80, 0.15); }
         .btn-purple { background: linear-gradient(135deg, #b98aff, #ff6bb0); box-shadow: 0 6px 24px rgba(160, 80, 240, 0.2); }
+        .btn-cyan { background: linear-gradient(135deg, #60c8ff, #5e8aff); box-shadow: 0 6px 24px rgba(80, 160, 255, 0.2); }
 
         /* ============================================================
            HEART BURST
@@ -474,8 +770,8 @@
            ============================================================ */
         @media (max-width: 380px) {
             .main-card { padding: 14px 12px 20px; border-radius: 24px; }
-            .tab-btn .label { font-size: 0.5rem; }
-            .tab-btn .emoji { font-size: 0.6rem; margin-right: 1px; }
+            .tab-btn .label { font-size: 0.45rem; }
+            .tab-btn .emoji { font-size: 0.55rem; margin-right: 0px; }
             .title { font-size: 1.8rem; }
             .envelope-wrapper { width: 150px; height: 114px; }
             .envelope-flap { border-left-width: 75px; border-right-width: 75px; border-top-width: 58px; }
@@ -494,11 +790,19 @@
             .card-heading { font-size: 1.2rem; }
             .timeline-card { padding: 16px 12px; }
             .central-heart { font-size: 3rem; }
+            .photo-frame { max-height: 280px; }
+            .photo-slide .slide-emoji { font-size: 2.6rem; }
+            .photo-slide .slide-caption { font-size: 1.2rem; }
+            .music-cover { width: 40px; height: 40px; font-size: 1.2rem; }
+            .music-btn { width: 32px; height: 32px; font-size: 0.8rem; }
+            .letter-paper { padding: 18px 14px 16px; }
+            .letter-paper .letter-heading { font-size: 1.5rem; }
+            .letter-paper .letter-content { font-size: 0.72rem; }
         }
 
         @media (min-width: 381px) and (max-width: 480px) {
             .main-card { padding: 18px 14px 24px; border-radius: 28px; }
-            .tab-btn .label { font-size: 0.55rem; }
+            .tab-btn .label { font-size: 0.5rem; }
             .title { font-size: 2rem; }
             .envelope-wrapper { width: 165px; height: 124px; }
             .envelope-flap { border-left-width: 82px; border-right-width: 82px; border-top-width: 64px; }
@@ -511,6 +815,7 @@
             .flower .bloom { font-size: 1.6rem; }
             .cake-emoji { font-size: 3.6rem; }
             .cake { width: 110px; }
+            .photo-frame { max-height: 320px; }
         }
 
         @media (min-width: 481px) and (max-width: 768px) {
@@ -528,8 +833,8 @@
         @media (max-height: 500px) and (orientation: landscape) {
             .main-card { padding: 12px 16px 16px; max-width: 420px; }
             .tab-bar { margin-bottom: 10px; }
-            .tab-btn { padding: 6px 4px; }
-            .tab-btn .label { font-size: 0.5rem; }
+            .tab-btn { padding: 6px 2px; }
+            .tab-btn .label { font-size: 0.45rem; }
             .title { font-size: 1.6rem; }
             .sub { font-size: 0.6rem; margin-bottom: 10px; }
             .badge { font-size: 0.45rem; padding: 2px 10px; margin-bottom: 4px; }
@@ -556,6 +861,13 @@
             .timeline-event { padding: 8px 10px; }
             .timeline-event .event-title { font-size: 0.6rem; }
             .timeline-event .event-desc { font-size: 0.5rem; }
+            .photo-frame { max-height: 240px; }
+            .photo-slide .slide-emoji { font-size: 2.2rem; }
+            .music-player { padding: 10px 12px; }
+            .music-cover { width: 36px; height: 36px; font-size: 1rem; }
+            .music-btn { width: 30px; height: 30px; font-size: 0.75rem; }
+            .letter-paper { padding: 16px 12px 14px; }
+            .letter-paper .letter-content { font-size: 0.7rem; }
         }
 
         @media (prefers-color-scheme: light) {
@@ -564,6 +876,7 @@
             body.tab2-bg { background: #141020; }
             body.tab3-bg { background: #1a0f12; }
             body.tab4-bg { background: #150e1e; }
+            body.tab5-bg { background: #0e1420; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -578,6 +891,7 @@
     <div class="bg-overlay bg-overlay-2"></div>
     <div class="bg-overlay bg-overlay-3"></div>
     <div class="bg-overlay bg-overlay-4"></div>
+    <div class="bg-overlay bg-overlay-5"></div>
 
     <!-- ===== ORBS ===== -->
     <div class="orb orb-1"></div>
@@ -602,6 +916,9 @@
             </button>
             <button class="tab-btn" data-tab="tab4">
                 <span class="label"><span class="emoji">💜</span> 4th</span>
+            </button>
+            <button class="tab-btn" data-tab="tab5">
+                <span class="label"><span class="emoji">💍</span> 5th</span>
             </button>
         </div>
 
@@ -753,7 +1070,7 @@
             </div>
         </div>
 
-        <!-- ===== TAB 4 — TIMELINE (RESTORED) ===== -->
+        <!-- ===== TAB 4 — TIMELINE ===== -->
         <div id="tab4" class="tab-content tab4">
             <div class="tab-inner">
                 <div class="badge">💜 chapter four · our journey</div>
@@ -786,6 +1103,126 @@
 
                 <div style="margin-top: 14px;">
                     <button class="btn btn-purple" onclick="openModal('modal4')">💌 Read Letter</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TAB 5 — PHOTOS + MUSIC + LETTER ===== -->
+        <div id="tab5" class="tab-content tab5">
+            <div class="tab-inner">
+                <div class="badge">💍 chapter five · our forever begins</div>
+                <h1 class="title title-gradient">Our Photo Story</h1>
+                <p class="sub">photos slide automatically — or swipe at your own pace 💙</p>
+
+                <div class="gallery-stage">
+                    <!-- photo frame -->
+                    <div class="photo-frame" id="photoFrame">
+                        <div class="photo-slide active" data-index="0">
+                            <div class="slide-content">
+                                <div class="slide-emoji">💑</div>
+                                <div class="slide-caption">Our First Date</div>
+                                <div class="slide-sub">where it all began</div>
+                            </div>
+                        </div>
+                        <div class="photo-slide" data-index="1">
+                            <div class="slide-content">
+                                <div class="slide-emoji">🌅</div>
+                                <div class="slide-caption">Sunset Together</div>
+                                <div class="slide-sub">golden hour with you</div>
+                            </div>
+                        </div>
+                        <div class="photo-slide" data-index="2">
+                            <div class="slide-content">
+                                <div class="slide-emoji">🍕</div>
+                                <div class="slide-caption">Food Adventures</div>
+                                <div class="slide-sub">always hungry together</div>
+                            </div>
+                        </div>
+                        <div class="photo-slide" data-index="3">
+                            <div class="slide-content">
+                                <div class="slide-emoji">🎡</div>
+                                <div class="slide-caption">Carnival Night</div>
+                                <div class="slide-sub">making memories</div>
+                            </div>
+                        </div>
+                        <div class="photo-slide" data-index="4">
+                            <div class="slide-content">
+                                <div class="slide-emoji">💍</div>
+                                <div class="slide-caption">She Said Yes</div>
+                                <div class="slide-sub">forever starts now</div>
+                            </div>
+                        </div>
+                        <div class="swipe-indicator">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+
+                    <!-- navigation -->
+                    <div class="photo-nav">
+                        <button class="photo-nav-btn" id="prevPhoto">‹</button>
+                        <div class="photo-dots" id="photoDots"></div>
+                        <button class="photo-nav-btn" id="nextPhoto">›</button>
+                    </div>
+
+                    <!-- music player -->
+                    <div class="music-player">
+                        <div class="music-cover" id="musicCover">🎵</div>
+                        <div class="music-info">
+                            <div class="music-title" id="musicTitle">Happiness</div>
+                            <div class="music-artist" id="musicArtist">Rex Orange County</div>
+                        </div>
+                        <div class="music-controls">
+                            <button class="music-btn" id="playBtn">▶</button>
+                        </div>
+                    </div>
+
+                    <!-- progress bar -->
+                    <div class="music-progress-wrap">
+                        <span class="music-time" id="musicCurrent">0:00</span>
+                        <div class="music-progress-bar" id="musicProgressBar">
+                            <div class="music-progress-fill" id="musicProgressFill"></div>
+                        </div>
+                        <span class="music-time" id="musicDuration">0:00</span>
+                    </div>
+
+                    <div class="gallery-hint" id="galleryHint">✦ auto-sliding · swipe for manual control ✦</div>
+                </div>
+
+                <!-- ===== LETTER SECTION ===== -->
+                <div class="letter-section">
+                    <button class="letter-toggle" id="letterToggle">
+                        <span>💌 Read my letter</span>
+                        <span class="arrow">▼</span>
+                    </button>
+
+                    <div class="letter-envelope" id="letterEnvelope">
+                        <div class="letter-paper">
+                            <div class="engagement-ring">💍</div>
+                            <div class="letter-heading">Dearest,</div>
+                            <div class="letter-sub">— for my fiancée, my forever —</div>
+                            <div class="letter-content">
+                                <p>My body is simply <span class="emph">crazy with wanting you</span>.</p>
+                                <p>Kung wala ka maabot sa akung life, <span class="emph">di ko kahibaw unsaon nako paghulat</span> nimo. Kada segundo nga wala ka, murag hinay kaayo ang oras. Ganahan ko nga naa ka permi sa akong tapad, nga maka-feel ko sa imong warmth, sa imong presence.</p>
+                                <p>Mag-wonder ko kung ang imong lawas <span class="emph">gusto ba pud sa akong lawas</span> sama sa pagka-gusto nako sa imoha — ang mga kiss, ang kainit, ang tanan nga nabuhat nato together. Ang kusi nimo nga <span class="emph">sakit kaayo sa abs</span> — pero sakit siya nga lami. Ang pagkupot ug ang gamay nga struggle — kana ang akong gusto. Ikaw ra.</p>
+                                <p>You are my home now. My peace. My forever. Ug karon nga engaged na ta, mas nidako pa ang akong pagbati. Dili na lang kini gusto — <span class="emph">kinahanglan</span>. Ikaw ang akong kaugmaon.</p>
+                                <p>I can't wait to hold you forever — tight, like I never want to let go. Because I don't. 💍</p>
+                            </div>
+                            <div class="letter-signature">— yours forever, my fiancée</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="love-meter">
+                    <span class="heart-dot lit"></span>
+                    <span class="heart-dot lit"></span>
+                    <span class="heart-dot lit"></span>
+                    <span class="heart-dot lit"></span>
+                    <span class="heart-dot lit"></span>
+                    <span class="heart-dot lit"></span>
+                    <span class="heart-dot lit"></span>
+                    <span class="heart-dot lit"></span>
+                    <span class="heart-dot lit"></span>
+                    <span style="margin-left:4px;">· 5 chapters · 1 forever</span>
                 </div>
             </div>
         </div>
@@ -878,6 +1315,11 @@
         </div>
     </div>
 
+    <!-- ===== AUDIO ELEMENT ===== -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946bb5c3b2.mp3?filename=soft-piano-113614.mp3" type="audio/mpeg" />
+    </audio>
+
     <script>
         // ============================================================
         //  SPARKLE BACKGROUND
@@ -899,6 +1341,274 @@
         })();
 
         // ============================================================
+        //  GLOBAL MUSIC / GALLERY STATE
+        // ============================================================
+        const musicState = {
+            audio: document.getElementById('bgMusic'),
+            playBtn: document.getElementById('playBtn'),
+            musicCover: document.getElementById('musicCover'),
+            musicArtist: document.getElementById('musicArtist'),
+            musicCurrent: document.getElementById('musicCurrent'),
+            musicDuration: document.getElementById('musicDuration'),
+            progressBar: document.getElementById('musicProgressBar'),
+            progressFill: document.getElementById('musicProgressFill'),
+            hasRealSource: true,
+            isPlaying: false,
+            simulatedTime: 0,
+            simulatedDuration: 214,
+            simInterval: null,
+            initialized: false
+        };
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return m + ':' + (s < 10 ? '0' : '') + s;
+        }
+
+        function updateMusicProgress() {
+            const s = musicState;
+            let cur = 0, dur = s.simulatedDuration;
+            if (s.audio && s.hasRealSource && s.audio.duration && isFinite(s.audio.duration)) {
+                cur = s.audio.currentTime;
+                dur = s.audio.duration;
+            } else {
+                cur = s.simulatedTime;
+                dur = s.simulatedDuration;
+            }
+            s.musicCurrent.textContent = formatTime(cur);
+            s.musicDuration.textContent = formatTime(dur);
+            const pct = dur > 0 ? (cur / dur) * 100 : 0;
+            s.progressFill.style.width = pct + '%';
+        }
+
+        function startSimulation() {
+            const s = musicState;
+            clearInterval(s.simInterval);
+            s.simInterval = setInterval(() => {
+                if (!s.isPlaying) return;
+                s.simulatedTime += 1;
+                if (s.simulatedTime >= s.simulatedDuration) s.simulatedTime = 0;
+                updateMusicProgress();
+            }, 1000);
+        }
+
+        function stopSimulation() {
+            clearInterval(musicState.simInterval);
+        }
+
+        function setPlayingUI(playing) {
+            const s = musicState;
+            if (playing) {
+                s.playBtn.textContent = '❚❚';
+                s.playBtn.classList.add('playing');
+                s.musicArtist.textContent = 'Now playing...';
+                s.musicCover.classList.add('playing');
+            } else {
+                s.playBtn.textContent = '▶';
+                s.playBtn.classList.remove('playing');
+                s.musicArtist.textContent = 'Rex Orange County';
+                s.musicCover.classList.remove('playing');
+            }
+        }
+
+        function playMusic() {
+            const s = musicState;
+            if (!s.hasRealSource) {
+                s.isPlaying = true;
+                setPlayingUI(true);
+                startSimulation();
+                return;
+            }
+            s.audio.play().then(() => {
+                s.isPlaying = true;
+                setPlayingUI(true);
+            }).catch(() => {
+                s.musicArtist.textContent = 'Tap again to play';
+            });
+        }
+
+        function pauseMusic() {
+            const s = musicState;
+            if (!s.hasRealSource) {
+                s.isPlaying = false;
+                setPlayingUI(false);
+                stopSimulation();
+                return;
+            }
+            s.audio.pause();
+            s.isPlaying = false;
+            setPlayingUI(false);
+        }
+
+        function initMusic() {
+            const s = musicState;
+            if (s.initialized) return;
+            s.initialized = true;
+
+            s.playBtn.addEventListener('click', () => {
+                if (s.isPlaying) pauseMusic();
+                else playMusic();
+                triggerHearts({
+                    clientX: window.innerWidth / 2,
+                    clientY: window.innerHeight / 2
+                });
+            });
+
+            s.progressBar.addEventListener('click', (e) => {
+                const rect = s.progressBar.getBoundingClientRect();
+                const clickX = e.clientX - rect.left;
+                const pct = clickX / rect.width;
+                if (s.hasRealSource && s.audio && s.audio.duration) {
+                    s.audio.currentTime = pct * s.audio.duration;
+                } else {
+                    s.simulatedTime = pct * s.simulatedDuration;
+                    updateMusicProgress();
+                }
+            });
+
+            if (s.hasRealSource && s.audio) {
+                s.audio.addEventListener('timeupdate', updateMusicProgress);
+                s.audio.addEventListener('loadedmetadata', () => {
+                    s.musicDuration.textContent = formatTime(s.audio.duration);
+                });
+                s.audio.addEventListener('ended', () => {
+                    s.isPlaying = false;
+                    setPlayingUI(false);
+                    s.progressFill.style.width = '0%';
+                    s.musicCurrent.textContent = '0:00';
+                });
+            }
+
+            updateMusicProgress();
+        }
+
+        // ============================================================
+        //  AUTO-SLIDE GALLERY + MANUAL CONTROLS
+        // ============================================================
+        const galleryState = {
+            current: 0,
+            autoTimer: null,
+            autoInterval: 4000,
+            isPaused: false,
+            slides: [],
+            dots: [],
+            initialized: false
+        };
+
+        function goToSlide(index, manual = false) {
+            const g = galleryState;
+            if (!g.slides.length) return;
+            const total = g.slides.length;
+            if (index < 0) index = total - 1;
+            if (index >= total) index = 0;
+
+            g.slides.forEach(s => s.classList.remove('active'));
+            g.dots.forEach(d => d.classList.remove('active'));
+
+            g.slides[index].classList.add('active');
+            g.dots[index].classList.add('active');
+            g.current = index;
+
+            const galleryHint = document.getElementById('galleryHint');
+            if (galleryHint) {
+                if (manual) {
+                    galleryHint.textContent = `✦ photo ${index + 1} of ${total} — auto-slide resumes ✦`;
+                } else {
+                    galleryHint.textContent = `✦ auto-sliding · photo ${index + 1} of ${total} ✦`;
+                }
+            }
+        }
+
+        function startAutoSlide() {
+            const g = galleryState;
+            clearInterval(g.autoTimer);
+            g.autoTimer = setInterval(() => {
+                if (g.isPaused) return;
+                goToSlide(g.current + 1, false);
+            }, g.autoInterval);
+        }
+
+        function initGallery() {
+            const g = galleryState;
+            if (g.initialized) return;
+            g.initialized = true;
+
+            g.slides = Array.from(document.querySelectorAll('.photo-slide'));
+            const dotsContainer = document.getElementById('photoDots');
+            const prevBtn = document.getElementById('prevPhoto');
+            const nextBtn = document.getElementById('nextPhoto');
+            const photoFrame = document.getElementById('photoFrame');
+
+            g.slides.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.className = 'photo-dot' + (i === 0 ? ' active' : '');
+                dot.addEventListener('click', () => {
+                    goToSlide(i, true);
+                    startAutoSlide();
+                });
+                dotsContainer.appendChild(dot);
+                g.dots.push(dot);
+            });
+
+            prevBtn.addEventListener('click', () => {
+                goToSlide(g.current - 1, true);
+                startAutoSlide();
+            });
+
+            nextBtn.addEventListener('click', () => {
+                goToSlide(g.current + 1, true);
+                startAutoSlide();
+            });
+
+            // swipe support
+            let startX = 0, startY = 0, isDragging = false;
+
+            photoFrame.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+                isDragging = true;
+            }, { passive: true });
+
+            photoFrame.addEventListener('touchend', (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+                const endX = e.changedTouches[0].clientX;
+                const endY = e.changedTouches[0].clientY;
+                const dx = endX - startX;
+                const dy = endY - startY;
+                if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
+                    if (dx < 0) goToSlide(g.current + 1, true);
+                    else goToSlide(g.current - 1, true);
+                    startAutoSlide();
+                }
+            }, { passive: true });
+
+            photoFrame.addEventListener('mousedown', (e) => {
+                startX = e.clientX;
+                startY = e.clientY;
+                isDragging = true;
+            });
+            photoFrame.addEventListener('mouseup', (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
+                    if (dx < 0) goToSlide(g.current + 1, true);
+                    else goToSlide(g.current - 1, true);
+                    startAutoSlide();
+                }
+            });
+
+            // pause auto-slide on hover (desktop)
+            photoFrame.addEventListener('mouseenter', () => { g.isPaused = true; });
+            photoFrame.addEventListener('mouseleave', () => { g.isPaused = false; });
+
+            startAutoSlide();
+        }
+
+        // ============================================================
         //  TAB SWITCHING
         // ============================================================
         (function initTabs() {
@@ -907,14 +1617,15 @@
                 tab1: document.getElementById('tab1'),
                 tab2: document.getElementById('tab2'),
                 tab3: document.getElementById('tab3'),
-                tab4: document.getElementById('tab4')
+                tab4: document.getElementById('tab4'),
+                tab5: document.getElementById('tab5')
             };
             const body = document.body;
 
             btns.forEach(btn => {
                 btn.addEventListener('click', function() {
                     btns.forEach(b => {
-                        b.classList.remove('active', 'active-tab1', 'active-tab2', 'active-tab3', 'active-tab4');
+                        b.classList.remove('active', 'active-tab1', 'active-tab2', 'active-tab3', 'active-tab4', 'active-tab5');
                     });
 
                     Object.values(tabs).forEach(t => t.classList.remove('active'));
@@ -923,20 +1634,37 @@
                     tabs[target].classList.add('active');
                     this.classList.add('active');
 
-                    body.classList.remove('tab1-bg', 'tab2-bg', 'tab3-bg', 'tab4-bg');
+                    body.classList.remove('tab1-bg', 'tab2-bg', 'tab3-bg', 'tab4-bg', 'tab5-bg');
 
                     if (target === 'tab1') {
                         body.classList.add('tab1-bg');
                         this.classList.add('active-tab1');
+                        // pause music when leaving tab 5
+                        if (musicState.isPlaying) pauseMusic();
                     } else if (target === 'tab2') {
                         body.classList.add('tab2-bg');
                         this.classList.add('active-tab2');
+                        if (musicState.isPlaying) pauseMusic();
                     } else if (target === 'tab3') {
                         body.classList.add('tab3-bg');
                         this.classList.add('active-tab3');
+                        if (musicState.isPlaying) pauseMusic();
                     } else if (target === 'tab4') {
                         body.classList.add('tab4-bg');
                         this.classList.add('active-tab4');
+                        if (musicState.isPlaying) pauseMusic();
+                    } else if (target === 'tab5') {
+                        body.classList.add('tab5-bg');
+                        this.classList.add('active-tab5');
+                        // init gallery + music on first visit
+                        initMusic();
+                        initGallery();
+                        // auto-play music when entering tab 5
+                        if (!musicState.isPlaying) {
+                            playMusic();
+                        }
+                        // ensure auto-slide is running
+                        startAutoSlide();
                     }
                 });
             });
@@ -1009,7 +1737,7 @@
         function triggerHearts(event) {
             const x = event.clientX || window.innerWidth / 2;
             const y = event.clientY || window.innerHeight / 2;
-            const icons = ['❤️', '💖', '💕', '🌸', '✨', '🩷', '💗', '🌷', '💝', '🌟', '💫', '🫶', '🎂', '🎉'];
+            const icons = ['❤️', '💖', '💕', '🌸', '✨', '🩷', '💗', '🌷', '💝', '🌟', '💫', '🫶', '🎂', '🎉', '💍'];
             const isMobile = window.innerWidth < 480;
             const count = isMobile ? 18 + Math.floor(Math.random() * 12) : 30 + Math.floor(Math.random() * 20);
 
@@ -1052,12 +1780,11 @@
         });
 
         // ============================================================
-        //  TAB 3 — FLOWER INTERACTIONS (EXACT RESTORED)
+        //  TAB 3 — FLOWER INTERACTIONS
         // ============================================================
         (function initFlowers() {
             const flowers = document.querySelectorAll('.flower');
             const bloomCounter = document.getElementById('bloomCounter');
-            const flowerEmojis = ['🌸', '🌺', '🌻', '🌹', '💐', '🌷', '🏵️', '🌼'];
 
             function updateCounter() {
                 const bloomedCount = document.querySelectorAll('.flower.bloomed').length;
@@ -1105,7 +1832,7 @@
         })();
 
         // ============================================================
-        //  TAB 3 — CAKE INTERACTION (EXACT RESTORED)
+        //  TAB 3 — CAKE INTERACTION
         // ============================================================
         (function initCake() {
             const cake = document.getElementById('cake');
@@ -1149,7 +1876,7 @@
         })();
 
         // ============================================================
-        //  TAB 4 — TIMELINE INTERACTION (RESTORED)
+        //  TAB 4 — TIMELINE INTERACTION
         // ============================================================
         (function initTimeline() {
             const heart = document.getElementById('centralHeart');
@@ -1165,7 +1892,7 @@
                 { icon: '💖', title: 'The First "I Love You"', desc: 'The moment our hearts truly connected.' },
                 { icon: '🏖️', title: 'Our First Trip', desc: 'Exploring new places, but feeling at home with you.' },
                 { icon: '🌧️', title: 'First Storm', desc: 'We faced a challenge, but it only made us stronger.' },
-                { icon: '🎉', title: 'Four Months Strong', desc: 'Today, celebrating our journey and looking forward to forever.' }
+                { icon: '💍', title: 'The Engagement', desc: 'You said yes — and forever began.' }
             ];
 
             let currentIndex = 0;
@@ -1203,13 +1930,39 @@
                 currentIndex++;
 
                 if (currentIndex >= milestones.length) {
-                    hint.textContent = '💜 Our story is just beginning... 💜';
-                    hint.style.color = 'rgba(255, 180, 150, 0.8)';
-                    heart.textContent = '💖';
+                    hint.textContent = '💍 Our forever has just begun... 💍';
+                    hint.style.color = 'rgba(255, 200, 150, 0.8)';
+                    heart.textContent = '💍';
                     heart.style.animation = 'none';
-                    heart.style.filter = 'drop-shadow(0 0 30px rgba(255, 140, 120, 0.8))';
+                    heart.style.filter = 'drop-shadow(0 0 30px rgba(255, 200, 120, 0.8))';
                 } else {
                     hint.textContent = `✦ tap for memory ${currentIndex + 1} ✦`;
+                }
+            });
+        })();
+
+        // ============================================================
+        //  LETTER TOGGLE (Tab 5)
+        // ============================================================
+        (function initLetterToggle() {
+            const letterToggle = document.getElementById('letterToggle');
+            const letterEnvelope = document.getElementById('letterEnvelope');
+            if (!letterToggle || !letterEnvelope) return;
+
+            letterToggle.addEventListener('click', () => {
+                const isOpen = letterEnvelope.classList.contains('open');
+                if (isOpen) {
+                    letterEnvelope.classList.remove('open');
+                    letterToggle.classList.remove('open');
+                    letterToggle.querySelector('span:first-child').textContent = '💌 Read my letter';
+                } else {
+                    letterEnvelope.classList.add('open');
+                    letterToggle.classList.add('open');
+                    letterToggle.querySelector('span:first-child').textContent = '💌 Close letter';
+                    triggerHearts({
+                        clientX: window.innerWidth / 2,
+                        clientY: window.innerHeight / 2
+                    });
                 }
             });
         })();
