@@ -479,27 +479,27 @@
 
         /* Real picture backgrounds — replace with your own image URLs */
         .photo-slide:nth-child(1) {
-            background-image: url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&q=80');
+            background-image: url('first-date.jpg');
             background-size: cover;
             background-position: center;
         }
         .photo-slide:nth-child(2) {
-            background-image: url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&q=80');
+            background-image: url('sunset.jpg');
             background-size: cover;
             background-position: center;
         }
         .photo-slide:nth-child(3) {
-            background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80');
+            background-image: url('food-adventure.jpg');
             background-size: cover;
             background-position: center;
         }
         .photo-slide:nth-child(4) {
-            background-image: url('https://images.unsplash.com/photo-1533105079780-92b9be482077?w=600&q=80');
+            background-image: url('carnival.jpg');
             background-size: cover;
             background-position: center;
         }
         .photo-slide:nth-child(5) {
-            background-image: url('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=600&q=80');
+            background-image: url('engagement.jpg');
             background-size: cover;
             background-position: center;
         }
@@ -1317,7 +1317,7 @@
 
     <!-- ===== AUDIO ELEMENT ===== -->
     <audio id="bgMusic" loop preload="auto">
-        <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946bb5c3b2.mp3?filename=soft-piano-113614.mp3" type="audio/mpeg" />
+        <source src="music.mp3" type="audio/mpeg" />
     </audio>
 
     <script>
@@ -1420,11 +1420,12 @@
                 startSimulation();
                 return;
             }
+            s.audio.volume = 0.5;
             s.audio.play().then(() => {
                 s.isPlaying = true;
                 setPlayingUI(true);
             }).catch(() => {
-                s.musicArtist.textContent = 'Tap again to play';
+                s.musicArtist.textContent = 'Tap ▶ to play';
             });
         }
 
@@ -1659,7 +1660,7 @@
                         // init gallery + music on first visit
                         initMusic();
                         initGallery();
-                        // auto-play music when entering tab 5
+                        // try to auto-play music when entering tab 5
                         if (!musicState.isPlaying) {
                             playMusic();
                         }
