@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <title>💗 Our Love Story · 5th tab</title>
+    <title>💗 Our Love Story · 6th tab</title>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
     <style>
         * {
@@ -36,6 +36,7 @@
         body.tab3-bg { background: #14080f; }
         body.tab4-bg { background: #120a1a; }
         body.tab5-bg { background: #0a0e18; }
+        body.tab6-bg { background: #17110a; }
 
         .bg-overlay {
             position: fixed;
@@ -90,6 +91,15 @@
                 #0a0e18;
         }
 
+        .bg-overlay-6 {
+            opacity: 0;
+            background:
+                radial-gradient(ellipse at 22% 38%, rgba(196, 144, 74, 0.11) 0%, transparent 55%),
+                radial-gradient(ellipse at 78% 62%, rgba(143, 98, 48, 0.10) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 100%, rgba(105, 72, 36, 0.08) 0%, transparent 50%),
+                #17110a;
+        }
+
         body.tab2-bg .bg-overlay-1 { opacity: 0; }
         body.tab2-bg .bg-overlay-2 { opacity: 1; }
         body.tab3-bg .bg-overlay-1 { opacity: 0; }
@@ -98,6 +108,8 @@
         body.tab4-bg .bg-overlay-4 { opacity: 1; }
         body.tab5-bg .bg-overlay-1 { opacity: 0; }
         body.tab5-bg .bg-overlay-5 { opacity: 1; }
+        body.tab6-bg .bg-overlay-1 { opacity: 0; }
+        body.tab6-bg .bg-overlay-6 { opacity: 1; }
 
         /* ============================================================
            ORBS & SPARKLES
@@ -118,6 +130,7 @@
         body.tab3-bg .orb-1 { background: rgba(255, 150, 100, 0.08); }
         body.tab4-bg .orb-1 { background: rgba(190, 130, 255, 0.09); }
         body.tab5-bg .orb-1 { background: rgba(100, 200, 255, 0.09); }
+        body.tab6-bg .orb-1 { background: rgba(196, 144, 74, 0.10); }
 
         .orb-2 { width: 350px; height: 350px; bottom: -100px; right: -100px; animation-duration: 22s; animation-delay: -4s; }
         body.tab1-bg .orb-2 { background: rgba(200, 80, 160, 0.06); }
@@ -125,6 +138,7 @@
         body.tab3-bg .orb-2 { background: rgba(255, 100, 150, 0.06); }
         body.tab4-bg .orb-2 { background: rgba(200, 120, 255, 0.07); }
         body.tab5-bg .orb-2 { background: rgba(120, 200, 255, 0.07); }
+        body.tab6-bg .orb-2 { background: rgba(143, 98, 48, 0.08); }
 
         @keyframes orbFloat {
             0% { transform: translate(0, 0) scale(1); }
@@ -141,6 +155,7 @@
         body.tab3-bg .sparkle { background: rgba(255, 200, 180, 0.15); }
         body.tab4-bg .sparkle { background: rgba(220, 200, 255, 0.16); }
         body.tab5-bg .sparkle { background: rgba(180, 220, 255, 0.16); }
+        body.tab6-bg .sparkle { background: rgba(230, 194, 132, 0.14); }
 
         .sparkle:nth-child(odd) { width: 4px; height: 4px; }
         body.tab1-bg .sparkle:nth-child(odd) { background: rgba(255, 180, 210, 0.10); }
@@ -148,6 +163,7 @@
         body.tab3-bg .sparkle:nth-child(odd) { background: rgba(255, 180, 150, 0.10); }
         body.tab4-bg .sparkle:nth-child(odd) { background: rgba(210, 170, 255, 0.12); }
         body.tab5-bg .sparkle:nth-child(odd) { background: rgba(170, 220, 255, 0.12); }
+        body.tab6-bg .sparkle:nth-child(odd) { background: rgba(213, 170, 105, 0.12); }
 
         @keyframes sparkleFloat {
             0% { transform: translateY(100vh) scale(0); opacity: 0; }
@@ -241,6 +257,10 @@
             background: linear-gradient(135deg, #60c8ff, #5e8aff);
             box-shadow: 0 4px 20px rgba(80, 160, 255, 0.25);
         }
+        .tab-btn.active-tab6::before {
+            background: linear-gradient(135deg, #c79552, #8b5d2c);
+            box-shadow: 0 4px 20px rgba(180, 130, 70, 0.25);
+        }
 
         .tab-btn:hover { color: rgba(255, 255, 255, 0.5); }
         .tab-btn.active { color: #fff; transform: scale(1.01); }
@@ -269,6 +289,7 @@
         body.tab3-bg .badge { color: rgba(255, 200, 150, 0.3); }
         body.tab4-bg .badge { color: rgba(210, 170, 255, 0.35); }
         body.tab5-bg .badge { color: rgba(180, 220, 255, 0.35); }
+        body.tab6-bg .badge { color: rgba(225, 190, 130, 0.42); }
 
         .title { font-family: 'Dancing Script', cursive; font-size: 2.2rem; line-height: 1.15; margin-bottom: 2px; transition: all 0.6s ease; }
         .tab1 .title-gradient { background: linear-gradient(135deg, #ff8aae, #ff3d7f, #ff8aae); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s ease-in-out infinite; }
@@ -276,6 +297,7 @@
         .tab3 .title-gradient { background: linear-gradient(135deg, #ffb347, #ff6b9d, #ffb347); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s ease-in-out infinite; }
         .tab4 .title-gradient { background: linear-gradient(135deg, #c084fc, #f472b6, #c084fc); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s ease-in-out infinite; }
         .tab5 .title-gradient { background: linear-gradient(135deg, #60c8ff, #5e8aff, #60c8ff); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s ease-in-out infinite; }
+        .tab6 .title-gradient { background: linear-gradient(135deg, #e2c17d, #a96f38, #e2c17d); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 5s ease-in-out infinite; }
         
         @keyframes shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
         
@@ -284,6 +306,7 @@
         body.tab3-bg .sub { color: rgba(255, 220, 190, 0.2); }
         body.tab4-bg .sub { color: rgba(220, 200, 255, 0.22); }
         body.tab5-bg .sub { color: rgba(190, 225, 255, 0.22); }
+        body.tab6-bg .sub { color: rgba(226, 197, 145, 0.38); }
 
         /* ============================================================
            ENVELOPE (TABS 1 & 2)
@@ -395,6 +418,7 @@
         body.tab3-bg .love-meter { color: rgba(255, 200, 150, 0.08); }
         body.tab4-bg .love-meter { color: rgba(210, 180, 255, 0.09); }
         body.tab5-bg .love-meter { color: rgba(180, 220, 255, 0.09); }
+        body.tab6-bg .love-meter { color: rgba(230, 194, 132, 0.14); }
 
         .love-meter .heart-dot { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.05); transition: all 0.6s ease; }
         .love-meter .heart-dot.lit { background: #ff6b9d; box-shadow: 0 0 12px rgba(255, 80, 140, 0.25); }
@@ -402,6 +426,7 @@
         body.tab3-bg .love-meter .heart-dot.lit { background: #ffb347; box-shadow: 0 0 12px rgba(255, 150, 80, 0.25); }
         body.tab4-bg .love-meter .heart-dot.lit { background: #c084fc; box-shadow: 0 0 12px rgba(180, 120, 255, 0.28); }
         body.tab5-bg .love-meter .heart-dot.lit { background: #60c8ff; box-shadow: 0 0 12px rgba(80, 180, 255, 0.28); }
+        body.tab6-bg .love-meter .heart-dot.lit { background: #c79552; box-shadow: 0 0 12px rgba(180, 130, 70, 0.28); }
 
         /* ============================================================
            TAB 4 — TIMELINE
@@ -453,6 +478,113 @@
            TAB 5 — PHOTO GALLERY + MUSIC + LETTER
            ============================================================ */
         .tab5 .interactive-row { flex-direction: column; align-items: center; gap: 10px; }
+
+        /* ============================================================
+           TAB 6 — OLD-PAPER MONTHSARY LETTER
+           ============================================================ */
+        .tab6 .tab-inner { padding: 0 2px; }
+        .old-paper {
+            width: calc(100% - 12px);
+            max-width: 360px;
+            margin: 14px auto 16px;
+            padding: 34px 24px 28px;
+            position: relative;
+            color: #4a3522;
+            text-align: left;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(92, 67, 38, 0.10) 0 1px, transparent 2px),
+                radial-gradient(circle at 78% 66%, rgba(92, 67, 38, 0.09) 0 1px, transparent 2px),
+                repeating-linear-gradient(0deg, rgba(106, 76, 42, 0.025) 0 1px, transparent 1px 5px),
+                linear-gradient(145deg, #dfc990 0%, #eadab0 48%, #d6bd82 100%);
+            background-size: 31px 29px, 43px 37px, auto, auto;
+            border: 1px solid rgba(95, 68, 35, 0.42);
+            border-radius: 3px 7px 4px 9px;
+            box-shadow:
+                0 18px 38px rgba(0, 0, 0, 0.38),
+                inset 0 0 30px rgba(103, 70, 34, 0.22),
+                inset 0 0 0 7px rgba(241, 219, 163, 0.22);
+            transform: rotate(-0.35deg);
+        }
+        .old-paper::before,
+        .old-paper::after {
+            content: '';
+            position: absolute;
+            pointer-events: none;
+        }
+        .old-paper::before {
+            inset: 10px;
+            border: 1px solid rgba(95, 68, 35, 0.16);
+            border-radius: 2px;
+        }
+        .old-paper::after {
+            width: 70px;
+            height: 70px;
+            right: -18px;
+            bottom: -18px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(69, 43, 20, 0.16), transparent 68%);
+        }
+        .paper-heading {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.05rem;
+            line-height: 1.05;
+            color: #7a5030;
+            text-align: center;
+            margin-bottom: 3px;
+        }
+        .paper-date {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.48rem;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            text-align: center;
+            color: rgba(92, 62, 33, 0.68);
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(96, 66, 34, 0.22);
+            margin-bottom: 16px;
+        }
+        .paper-letter {
+            position: relative;
+            z-index: 1;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.79rem;
+            line-height: 1.75;
+        }
+        .paper-letter p { margin: 0 0 10px; }
+        .paper-letter .dropcap::first-letter {
+            float: left;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.1rem;
+            line-height: 0.78;
+            margin: 8px 5px 0 0;
+            color: #925f36;
+        }
+        .paper-letter em {
+            font-weight: 700;
+            color: #80502e;
+        }
+        .paper-signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.35rem;
+            color: #80502e;
+            text-align: right;
+            margin-top: 14px;
+        }
+        .wax-seal {
+            width: 58px;
+            height: 58px;
+            margin: -10px auto 12px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: rgba(255, 224, 188, 0.82);
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            background:
+                radial-gradient(circle at 38% 32%, #b94f46 0 12%, transparent 13%),
+                radial-gradient(circle, #96392f 0 52%, #70251f 53% 66%, #a94a40 67% 72%, #70251f 73%);
+            box-shadow: 0 5px 12px rgba(82, 45, 23, 0.38), inset 0 2px 3px rgba(255, 170, 150, 0.25);
+        }
 
         .gallery-stage {
             width: 100%; max-width: 320px; display: flex; flex-direction: column;
@@ -877,6 +1009,7 @@
             body.tab3-bg { background: #1a0f12; }
             body.tab4-bg { background: #150e1e; }
             body.tab5-bg { background: #0e1420; }
+            body.tab6-bg { background: #1a130b; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -892,6 +1025,7 @@
     <div class="bg-overlay bg-overlay-3"></div>
     <div class="bg-overlay bg-overlay-4"></div>
     <div class="bg-overlay bg-overlay-5"></div>
+    <div class="bg-overlay bg-overlay-6"></div>
 
     <!-- ===== ORBS ===== -->
     <div class="orb orb-1"></div>
@@ -919,6 +1053,9 @@
             </button>
             <button class="tab-btn" data-tab="tab5">
                 <span class="label"><span class="emoji">💍</span> 5th</span>
+            </button>
+            <button class="tab-btn" data-tab="tab6">
+                <span class="label"><span class="emoji">📜</span> 6th</span>
             </button>
         </div>
 
@@ -1223,6 +1360,38 @@
                     <span class="heart-dot lit"></span>
                     <span class="heart-dot lit"></span>
                     <span style="margin-left:4px;">· 5 chapters · 1 forever</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TAB 6 — 6TH MONTHSARY OLD-PAPER LETTER ===== -->
+        <div id="tab6" class="tab-content tab6">
+            <div class="tab-inner">
+                <div class="badge">📜 chapter six · a letter through time</div>
+                <h1 class="title title-gradient">Happy 6th Monthsary</h1>
+                <p class="sub">six months, carefully kept in the pages of us</p>
+
+                <article class="old-paper">
+                    <div class="wax-seal">6</div>
+                    <div class="paper-heading">My Dearest Love,</div>
+                    <div class="paper-date">six months · written with all my heart</div>
+                    <div class="paper-letter">
+                        <p class="dropcap">Happy 6th monthsary, Love. Six months may look simple on a calendar, but in my heart they hold a lifetime of laughter, warmth, and memories that I will always treasure.</p>
+                        <p>Thank you for choosing me in every ordinary day and every beautiful moment. You have turned simple moments into my favorite stories, and your love has made my world feel <em>more gentle, more colorful, and more complete.</em></p>
+                        <p>As we continue this journey, I pray that we keep choosing patience, honesty, trust, and each other. I want to celebrate the little milestones with you, hold your hand through every season, and make many more memories together.</p>
+                        <p>Six months down, with so much of forever still to write.</p>
+                    </div>
+                    <div class="paper-signature">— forever yours</div>
+                </article>
+
+                <div class="love-meter">
+                    <span class="heart-dot lit"></span>
+                    <span class="heart-dot lit"></span>
+                    <span class="heart-dot lit"></span>
+                    <span class="heart-dot lit"></span>
+                    <span class="heart-dot lit"></span>
+                    <span class="heart-dot lit"></span>
+                    <span style="margin-left:4px;">· 6 months · our story continues</span>
                 </div>
             </div>
         </div>
@@ -1619,14 +1788,15 @@
                 tab2: document.getElementById('tab2'),
                 tab3: document.getElementById('tab3'),
                 tab4: document.getElementById('tab4'),
-                tab5: document.getElementById('tab5')
+                tab5: document.getElementById('tab5'),
+                tab6: document.getElementById('tab6')
             };
             const body = document.body;
 
             btns.forEach(btn => {
                 btn.addEventListener('click', function() {
                     btns.forEach(b => {
-                        b.classList.remove('active', 'active-tab1', 'active-tab2', 'active-tab3', 'active-tab4', 'active-tab5');
+                        b.classList.remove('active', 'active-tab1', 'active-tab2', 'active-tab3', 'active-tab4', 'active-tab5', 'active-tab6');
                     });
 
                     Object.values(tabs).forEach(t => t.classList.remove('active'));
@@ -1635,7 +1805,7 @@
                     tabs[target].classList.add('active');
                     this.classList.add('active');
 
-                    body.classList.remove('tab1-bg', 'tab2-bg', 'tab3-bg', 'tab4-bg', 'tab5-bg');
+                    body.classList.remove('tab1-bg', 'tab2-bg', 'tab3-bg', 'tab4-bg', 'tab5-bg', 'tab6-bg');
 
                     if (target === 'tab1') {
                         body.classList.add('tab1-bg');
@@ -1666,6 +1836,10 @@
                         }
                         // ensure auto-slide is running
                         startAutoSlide();
+                    } else if (target === 'tab6') {
+                        body.classList.add('tab6-bg');
+                        this.classList.add('active-tab6');
+                        if (musicState.isPlaying) pauseMusic();
                     }
                 });
             });
