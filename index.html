@@ -480,9 +480,63 @@
         .tab5 .interactive-row { flex-direction: column; align-items: center; gap: 10px; }
 
         /* ============================================================
-           TAB 6 — OLD-PAPER MONTHSARY LETTER
+           TAB 6 — FLOWERS AND A MONTHSARY LETTER
            ============================================================ */
         .tab6 .tab-inner { padding: 0 2px; }
+        .tab6-bouquet {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            min-height: 54px;
+            margin: 4px auto 10px;
+            font-size: 1.7rem;
+            filter: drop-shadow(0 4px 9px rgba(196, 144, 74, 0.22));
+        }
+        .tab6-bouquet span { display: inline-block; animation: flowerSway 3s ease-in-out infinite; }
+        .tab6-bouquet span:nth-child(2) { animation-delay: -0.7s; }
+        .tab6-bouquet span:nth-child(3) { animation-delay: -1.4s; }
+        .tab6-bouquet span:nth-child(4) { animation-delay: -2.1s; }
+        @keyframes flowerSway {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-4px) rotate(5deg); }
+        }
+        .tab6-envelope {
+            display: block;
+            padding: 0;
+            border: 0;
+            color: inherit;
+            font: inherit;
+        }
+        .tab6-envelope:focus-visible {
+            outline: 2px solid #e2c17d;
+            outline-offset: 6px;
+        }
+        .tab6 .envelope-wrapper { background: linear-gradient(145deg, #d9b676, #a96f38); }
+        .tab6 .envelope-flap { border-top-color: #9b6738; }
+        .tab6 .envelope-pocket { border-left-color: #e4c98f; border-right-color: #e4c98f; border-bottom-color: #c79552; }
+        .tab6 .envelope-ring { background: radial-gradient(circle at center, rgba(226, 193, 125, 0.22), transparent 70%); }
+        .tab6 .letter-preview {
+            color: #704b2e;
+            background: rgba(250, 230, 191, 0.94);
+            border-color: rgba(95, 68, 35, 0.18);
+        }
+        .tab6 .letter-preview .hint { color: rgba(92, 62, 33, 0.62); }
+        .tab6-letter-reveal {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(-12px);
+            transition: max-height 0.75s ease, opacity 0.45s ease, transform 0.45s ease;
+            pointer-events: none;
+        }
+        .tab6.letter-open .tab6-letter-reveal {
+            max-height: 1200px;
+            opacity: 1;
+            overflow: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
         .old-paper {
             width: calc(100% - 12px);
             max-width: 360px;
@@ -1055,7 +1109,7 @@
                 <span class="label"><span class="emoji">💍</span> 5th</span>
             </button>
             <button class="tab-btn" data-tab="tab6">
-                <span class="label"><span class="emoji">📜</span> 6th</span>
+                <span class="label"><span class="emoji">🌷</span> 6th</span>
             </button>
         </div>
 
@@ -1369,20 +1423,37 @@
             <div class="tab-inner">
                 <div class="badge">📜 chapter six · a letter through time</div>
                 <h1 class="title title-gradient">Happy 6th Monthsary</h1>
-                <p class="sub">six months, carefully kept in the pages of us</p>
+                <p class="sub">a little bouquet and a letter, made with all my love</p>
 
-                <article class="old-paper">
-                    <div class="wax-seal">6</div>
-                    <div class="paper-heading">My Dearest Love,</div>
-                    <div class="paper-date">six months · written with all my heart</div>
-                    <div class="paper-letter">
-                        <p class="dropcap">Happy 6th monthsary, Love. Six months may look simple on a calendar, but in my heart they hold a lifetime of laughter, warmth, and memories that I will always treasure.</p>
-                        <p>Thank you for choosing me in every ordinary day and every beautiful moment. You have turned simple moments into my favorite stories, and your love has made my world feel <em>more gentle, more colorful, and more complete.</em></p>
-                        <p>As we continue this journey, I pray that we keep choosing patience, honesty, trust, and each other. I want to celebrate the little milestones with you, hold your hand through every season, and make many more memories together.</p>
-                        <p>Six months down, with so much of forever still to write.</p>
-                    </div>
-                    <div class="paper-signature">— forever yours</div>
-                </article>
+                <div class="tab6-bouquet" aria-hidden="true">
+                    <span>🌷</span><span>🌸</span><span>🌹</span><span>🌼</span>
+                </div>
+
+                <button class="envelope-wrapper tab6-envelope" id="monthsaryEnvelope" type="button" aria-label="Open your sixth-monthsary letter" aria-expanded="false" aria-controls="monthsaryLetter">
+                    <span class="envelope-ring" aria-hidden="true"></span>
+                    <span class="envelope-flap" aria-hidden="true"></span>
+                    <span class="envelope-pocket" aria-hidden="true"></span>
+                    <span class="letter-preview" aria-hidden="true">
+                        <span class="big">💌</span>
+                        <span class="hint envelope-hint">tap to open</span>
+                    </span>
+                </button>
+
+                <div class="tab6-letter-reveal" id="monthsaryLetter" aria-hidden="true">
+                    <article class="old-paper">
+                        <div class="wax-seal">6</div>
+                        <div class="paper-heading">My Dearest Love,</div>
+                        <div class="paper-date">six months · written with all my heart</div>
+                        <div class="paper-letter">
+                            <p class="dropcap">Happy 6th monthsary, Love. Six months may look simple on a calendar, but in my heart they hold a lifetime of laughter, warmth, and memories that I will always treasure.</p>
+                            <p>Thank you for choosing me in every ordinary day and every beautiful moment. You have turned simple moments into my favorite stories, and your love has made my world feel <em>more gentle, more colorful, and more complete.</em></p>
+                            <p>This month has brought us a lot of challenges, and I know some moments have felt heavier than we hoped. Even when things are difficult, I still want to face them with you—with patience, honest conversations, kindness, and love. We don't have to have everything figured out today; we can keep taking things one day at a time, listening to each other, and choosing us.</p>
+                            <p>As we continue this journey, I want to celebrate the little milestones with you, hold your hand through every season, and make many more memories together.</p>
+                            <p>Six months down, with so much of forever still to write.</p>
+                        </div>
+                        <div class="paper-signature">— forever yours</div>
+                    </article>
+                </div>
 
                 <div class="love-meter">
                     <span class="heart-dot lit"></span>
@@ -2135,6 +2206,33 @@
                     letterToggle.classList.add('open');
                     letterToggle.querySelector('span:first-child').textContent = '💌 Close letter';
                     triggerHearts({
+                        clientX: window.innerWidth / 2,
+                        clientY: window.innerHeight / 2
+                    });
+                }
+            });
+        })();
+
+        (function initMonthsaryLetter() {
+            const tab = document.getElementById('tab6');
+            const envelope = document.getElementById('monthsaryEnvelope');
+            const letter = document.getElementById('monthsaryLetter');
+            const hint = envelope && envelope.querySelector('.envelope-hint');
+            if (!tab || !envelope || !letter || !hint) return;
+
+            envelope.addEventListener('click', function(event) {
+                const isOpening = !tab.classList.contains('letter-open');
+                tab.classList.toggle('letter-open', isOpening);
+                envelope.classList.toggle('open', isOpening);
+                envelope.setAttribute('aria-expanded', String(isOpening));
+                envelope.setAttribute('aria-label', isOpening
+                    ? 'Close your sixth-monthsary letter'
+                    : 'Open your sixth-monthsary letter');
+                letter.setAttribute('aria-hidden', String(!isOpening));
+                hint.textContent = isOpening ? 'tap to close' : 'tap to open';
+
+                if (isOpening) {
+                    triggerHearts(event.detail ? event : {
                         clientX: window.innerWidth / 2,
                         clientY: window.innerHeight / 2
                     });
