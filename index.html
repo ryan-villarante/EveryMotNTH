@@ -525,7 +525,7 @@
         }
         .bouquet-photo {
             position: absolute;
-            inset: 0 16px 43px;
+            inset: 0 16px 0;
             overflow: hidden;
             border: 1px solid rgba(202, 180, 255, 0.44);
             border-radius: 48% 48% 24% 24% / 40% 40% 15% 15%;
@@ -563,64 +563,6 @@
         .bouquet-glint-one { top: 19%; left: 13%; }
         .bouquet-glint-two { top: 42%; right: 9%; animation-delay: -1.4s; }
         .bouquet-glint-three { top: 9%; right: 22%; animation-delay: -2.2s; }
-        .bouquet-wrap {
-            position: absolute;
-            z-index: 2;
-            right: 14%;
-            bottom: 0;
-            left: 14%;
-            height: 105px;
-            clip-path: polygon(17% 0, 83% 0, 100% 100%, 0 100%);
-            background:
-                linear-gradient(104deg, transparent 48%, rgba(255, 238, 246, 0.42) 49% 51%, transparent 52%),
-                repeating-linear-gradient(86deg, transparent 0 18px, rgba(255, 235, 245, 0.17) 19px 20px, transparent 21px 37px),
-                linear-gradient(116deg, #f7b9d1 0%, #e78cb5 38%, #f5b7d0 67%, #cb6f9f 100%);
-            filter: drop-shadow(0 7px 12px rgba(5, 2, 12, 0.36));
-        }
-        .bouquet-wrap::before {
-            content: '';
-            position: absolute;
-            top: 16px;
-            left: 4%;
-            width: 92%;
-            height: 15px;
-            border-radius: 50%;
-            background: linear-gradient(180deg, rgba(255, 235, 245, 0.63), rgba(230, 130, 174, 0.35));
-            transform: rotate(-4deg);
-        }
-        .bouquet-ribbon {
-            position: absolute;
-            z-index: 3;
-            bottom: 37px;
-            left: 50%;
-            width: 52px;
-            height: 27px;
-            transform: translateX(-50%);
-        }
-        .bouquet-ribbon::before,
-        .bouquet-ribbon::after {
-            content: '';
-            position: absolute;
-            top: 2px;
-            width: 23px;
-            height: 17px;
-            border: 1px solid rgba(255, 234, 242, 0.63);
-            background: linear-gradient(145deg, #f8c5da, #d777a3);
-        }
-        .bouquet-ribbon::before { left: 1px; border-radius: 80% 18% 70% 22%; transform: rotate(18deg); }
-        .bouquet-ribbon::after { right: 1px; border-radius: 18% 80% 22% 70%; transform: rotate(-18deg); }
-        .bouquet-ribbon span {
-            position: absolute;
-            z-index: 1;
-            top: 5px;
-            left: 21px;
-            width: 11px;
-            height: 11px;
-            border: 1px solid rgba(255, 234, 242, 0.7);
-            border-radius: 50%;
-            background: #e994b8;
-            box-shadow: 0 2px 7px rgba(119, 38, 80, 0.32);
-        }
         .bouquet-credit {
             position: absolute;
             right: 0;
@@ -1309,8 +1251,7 @@
 
         @media (max-width: 380px) {
             .bouquet-scene { width: min(100%, 250px); height: 238px; }
-            .bouquet-photo { inset: 0 14px 40px; }
-            .bouquet-wrap { right: 12%; left: 12%; height: 96px; }
+            .bouquet-photo { inset: 0 14px 0; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1685,8 +1626,6 @@
                         <span class="bouquet-glint bouquet-glint-two" aria-hidden="true"></span>
                         <span class="bouquet-glint bouquet-glint-three" aria-hidden="true"></span>
                     </div>
-                    <div class="bouquet-wrap" aria-hidden="true"></div>
-                    <div class="bouquet-ribbon" aria-hidden="true"><span></span></div>
                     <span class="bouquet-petal bouquet-petal-one" aria-hidden="true"></span>
                     <span class="bouquet-petal bouquet-petal-two" aria-hidden="true"></span>
                     <span class="bouquet-petal bouquet-petal-three" aria-hidden="true"></span>
