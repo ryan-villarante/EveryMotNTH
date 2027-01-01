@@ -515,8 +515,8 @@
         }
         .bouquet-scene {
             position: relative;
-            width: min(100%, 340px);
-            height: 315px;
+            width: min(100%, 270px);
+            height: 260px;
             margin: 5px auto 4px;
             isolation: isolate;
             filter: drop-shadow(0 22px 30px rgba(9, 5, 18, 0.48));
@@ -525,7 +525,7 @@
         }
         .bouquet-photo {
             position: absolute;
-            inset: 0 20px 54px;
+            inset: 0 16px 43px;
             overflow: hidden;
             border: 1px solid rgba(202, 180, 255, 0.44);
             border-radius: 48% 48% 24% 24% / 40% 40% 15% 15%;
@@ -537,9 +537,9 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: 50% 42%;
-            filter: hue-rotate(174deg) saturate(1.12) brightness(0.83);
-            transform: scale(1.08);
+            object-position: 50% 46%;
+            filter: saturate(1.08) contrast(1.03);
+            transform: scale(1);
         }
         .bouquet-photo::after {
             content: '';
@@ -569,7 +569,7 @@
             right: 14%;
             bottom: 0;
             left: 14%;
-            height: 126px;
+            height: 105px;
             clip-path: polygon(17% 0, 83% 0, 100% 100%, 0 100%);
             background:
                 linear-gradient(104deg, transparent 48%, rgba(255, 238, 246, 0.42) 49% 51%, transparent 52%),
@@ -773,9 +773,9 @@
         }
         .old-paper {
             width: calc(100% - 8px);
-            max-width: 390px;
+            max-width: 330px;
             margin: 22px auto 20px;
-            padding: 38px 25px 27px;
+            padding: 28px 20px 21px;
             position: relative;
             color: #442d39;
             text-align: left;
@@ -1308,9 +1308,9 @@
         }
 
         @media (max-width: 380px) {
-            .bouquet-scene { width: min(100%, 300px); height: 286px; }
-            .bouquet-photo { inset: 0 16px 49px; }
-            .bouquet-wrap { right: 12%; left: 12%; height: 115px; }
+            .bouquet-scene { width: min(100%, 250px); height: 238px; }
+            .bouquet-photo { inset: 0 14px 40px; }
+            .bouquet-wrap { right: 12%; left: 12%; height: 96px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1675,10 +1675,10 @@
                 <figure class="bouquet-scene">
                     <div class="bouquet-photo">
                         <img
-                            src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+                            src="blue-bouquet.jpg"
                             alt="A romantic bouquet of blue roses"
-                            width="900"
-                            height="1100"
+                            width="1080"
+                            height="1350"
                             fetchpriority="high"
                         />
                         <span class="bouquet-glint bouquet-glint-one" aria-hidden="true"></span>
@@ -1691,7 +1691,7 @@
                     <span class="bouquet-petal bouquet-petal-two" aria-hidden="true"></span>
                     <span class="bouquet-petal bouquet-petal-three" aria-hidden="true"></span>
                     <span class="bouquet-petal bouquet-petal-four" aria-hidden="true"></span>
-                    <figcaption class="bouquet-credit">A little something for you · photograph via <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a></figcaption>
+                    <figcaption class="bouquet-credit">A little something for you</figcaption>
                 </figure>
 
                 <button class="envelope-wrapper tab6-envelope" id="monthsaryEnvelope" type="button" aria-label="Open your sixth-monthsary letter" aria-expanded="false" aria-controls="monthsaryLetter">
